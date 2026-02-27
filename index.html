@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover"/>
+<title> 🌙</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;1,300;1,600&family=DM+Sans:wght@300;400&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100%;min-height:100%;overflow-x:hidden;background:#03020a}
+
+#sky{
+  position:fixed;inset:0;z-index:0;
+  background:linear-gradient(180deg,#03020a 0%,#08041a 30%,#120828 60%,#0e0620 85%,#06030f 100%);
+}
+#sky::after{
+  content:'';position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 80% 50% at 50% 0%,rgba(120,60,220,.07) 0%,transparent 60%),
+    radial-gradient(ellipse 60% 40% at 20% 80%,rgba(200,80,140,.06) 0%,transparent 50%);
+}
+
+#stars{position:fixed;inset:0;z-index:1;pointer-events:none}
+.s{position:absolute;border-radius:50%;background:#fff;animation:tw var(--d,3s) ease-in-out infinite var(--dd,0s)}
+@keyframes tw{0%,100%{opacity:.05;transform:scale(1)}50%{opacity:.72;transform:scale(1.3)}}
+
+.shoot{
+  position:fixed;z-index:1;pointer-events:none;opacity:0;
+  width:90px;height:1.5px;border-radius:99px;
+  background:linear-gradient(90deg,rgba(255,255,255,.9),transparent);
+  animation:shootA var(--sd,5s) ease-in infinite var(--sdd,3s);
+}
+@keyframes shootA{0%{opacity:0;transform:translate(0,0) rotate(-25deg)}8%{opacity:1}35%{opacity:0;transform:translate(250px,100px) rotate(-25deg)}100%{opacity:0}}
+
+#moon{
+  position:fixed;top:5%;right:8%;z-index:2;pointer-events:none;
+  font-size:clamp(2.5rem,9vw,3.8rem);
+  animation:moonF 8s ease-in-out infinite;
+  filter:drop-shadow(0 0 22px rgba(255,220,100,.4));
+}
+@keyframes moonF{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+
+.ff{
+  position:fixed;z-index:2;pointer-events:none;
+  width:3px;height:3px;border-radius:50%;
+  background:rgba(200,255,160,.8);
+  box-shadow:0 0 6px 3px rgba(180,255,140,.35);
+  animation:ffA var(--fd,7s) ease-in-out infinite var(--fdd,0s);
+}
+@keyframes ffA{0%,100%{opacity:0;transform:translate(0,0)}20%{opacity:.7}60%{opacity:.9;transform:translate(var(--fx,20px),var(--fy,-30px))}85%{opacity:.4}}
+
+/* PAGE */
+#page{
+  position:relative;z-index:3;
+  min-height:100svh;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:max(4rem,env(safe-area-inset-top)) 1.4rem max(2.5rem,env(safe-area-inset-bottom));
+  gap:1.4rem;
+}
+
+/* STEPS */
+.step{display:none;flex-direction:column;align-items:center;gap:1.2rem;width:100%;max-width:360px;text-align:center}
+.step.active{display:flex;animation:stepIn .8s cubic-bezier(.16,1,.3,1) both}
+@keyframes stepIn{from{opacity:0;transform:translateY(22px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+
+.big-emoji{
+  font-size:clamp(3.5rem,15vw,5rem);
+  filter:drop-shadow(0 0 20px rgba(255,200,120,.25));
+  animation:emojiPop .6s .15s cubic-bezier(.16,1,.3,1) both, emojiF 4s 1s ease-in-out infinite;
+}
+@keyframes emojiPop{from{transform:scale(0)}to{transform:scale(1)}}
+@keyframes emojiF{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+
+.step-title{
+  font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:600;
+  font-size:clamp(1.8rem,8.5vw,2.6rem);line-height:1.2;color:#fff;
+  text-shadow:0 0 30px rgba(200,150,255,.15);
+}
+.grad{
+  background:linear-gradient(135deg,#c8a0ff,#ffb3d8,#ffd080);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+
+/* Card */
+.card{
+  width:100%;
+  background:linear-gradient(145deg,rgba(255,255,255,.075),rgba(255,255,255,.03));
+  border:1px solid rgba(255,255,255,.1);border-radius:22px;
+  padding:1.5rem 1.4rem;
+  backdrop-filter:blur(18px);
+  box-shadow:0 20px 55px rgba(0,0,0,.45);
+  position:relative;overflow:hidden;
+}
+.card::before{
+  content:'';position:absolute;top:0;left:15%;right:15%;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(200,160,255,.2),transparent);
+}
+.card-text{
+  font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:300;
+  font-size:clamp(1rem,4.5vw,1.13rem);line-height:1.88;
+  color:rgba(255,228,242,.7);
+}
+.card-text p{margin-bottom:.8rem}
+.card-text p:last-child{margin-bottom:0}
+.hi{
+  font-weight:500;
+  background:linear-gradient(135deg,#ffd080,#ffb3d8);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+
+/* Dots */
+.dots{display:flex;gap:.5rem;justify-content:center}
+.dot{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.15);border:none;padding:0}
+.dot.on{background:rgba(200,160,255,.75);transform:scale(1.35)}
+
+/* Button */
+.btn{
+  background:none;border:1px solid rgba(200,160,255,.28);
+  border-radius:99px;padding:.72rem 2.1rem;
+  color:rgba(200,160,255,.7);font-family:'DM Sans',sans-serif;
+  font-size:.85rem;letter-spacing:.1em;cursor:pointer;
+  transition:all .2s;
+}
+.btn:hover{background:rgba(200,160,255,.1);border-color:rgba(200,160,255,.5);color:#fff;transform:translateY(-2px)}
+.btn:active{transform:scale(.96)}
+
+/* Final */
+.final-sig{text-align:center}
+.sig-from{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(.88rem,4vw,1rem);color:rgba(200,170,255,.35)}
+.sig-name{
+  font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:600;
+  font-size:clamp(1.1rem,5vw,1.3rem);
+  background:linear-gradient(135deg,#ffb3d8,#ffd080);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.stars-row{display:flex;gap:.6rem;justify-content:center}
+.stars-row span{font-size:1.1rem;animation:starF var(--sf,4s) ease-in-out infinite var(--sfdd,0s);display:inline-block}
+@keyframes starF{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-6px) rotate(15deg)}}
+</style>
+</head>
+<body>
+
+<div id="sky"></div>
+<div id="stars"></div>
+
+<div class="shoot" style="top:12%;left:10%;--sd:5s;--sdd:2s"></div>
+<div class="shoot" style="top:22%;left:55%;--sd:4s;--sdd:10s"></div>
+<div class="shoot" style="top:8%;left:35%;--sd:6s;--sdd:18s"></div>
+
+<div id="moon">🌙</div>
+
+<div id="page">
+
+  <!-- PASO 1 -->
+  <div class="step active" id="st1">
+    <div class="big-emoji">🌙</div>
+    <h1 class="step-title">Buenas noches,<br/><span class="grad">Nena </span></h1>
+    <p style="font-family:'Cormorant Garamond',serif;font-style:italic;color:rgba(255,220,240,.35);font-size:.95rem">Tengo algo que decirte... ✦</p>
+    <div class="dots"><div class="dot on"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
+    <button class="btn" onclick="go(2)">Leer ✦</button>
+  </div>
+
+  <!-- PASO 2 -->
+  <div class="step" id="st2">
+    <div class="big-emoji">🤍</div>
+    <div class="card">
+      <div class="card-text">
+        <p>Sé que hoy no fue un buen día para ti. Y quiero que sepas que eso me importa.</p>
+        <p>No tienes que estar bien todo el tiempo, <span class="hi">linda</span>. Los días malos también son válidos.</p>
+      </div>
+    </div>
+    <div class="dots"><div class="dot"></div><div class="dot on"></div><div class="dot"></div><div class="dot"></div></div>
+    <button class="btn" onclick="go(3)">Seguir ✦</button>
+  </div>
+
+  <!-- PASO 3 -->
+  <div class="step" id="st3">
+    <div class="big-emoji">🌟</div>
+    <div class="card">
+      <div class="card-text">
+        <p>Lo que pasó hoy no te define. Solo fue un día difícil. Y tú lo aguantaste entero.</p>
+        <p>Eso dice mucho de lo <span class="hi">fuerte</span> que eres, aunque tú no lo sientas así ahora mismo.</p>
+        <p>Mañana es una página nueva. Y tú la vas a escribir diferente mi reina. 🌸</p>
+      </div>
+    </div>
+    <div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot on"></div><div class="dot"></div></div>
+    <button class="btn" onclick="go(4)">Un último... ✦</button>
+  </div>
+
+  <!-- PASO 4 — FINAL -->
+  <div class="step" id="st4">
+    <div class="big-emoji">💜</div>
+    <div class="card">
+      <div class="card-text">
+        <p>Esta noche cierra los ojos y suelta todo lo que cargaste hoy. No lo lleves contigo al sueño.</p>
+        <p>Que descanses bien, que tengas sueños bonitos, y que mañana despiertes sabiendo que <span class="hi">alguien piensa en ti</span> y se alegra mucho de que existas. Y esa personita aqui está jeje🌹</p>
+      </div>
+    </div>
+    <div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot on"></div></div>
+    <div class="final-sig">
+      <p class="sig-from">dulces sueños,</p>
+      <p class="sig-name">corazón 🥰🌙</p>
+    </div>
+    <div class="stars-row">
+      <span style="--sf:5s;--sfdd:0s">⭐</span>
+      <span style="--sf:4s;--sfdd:.4s">🌟</span>
+      <span style="--sf:6s;--sfdd:.8s">✨</span>
+      <span style="--sf:4.5s;--sfdd:1.2s">🌟</span>
+      <span style="--sf:5.5s;--sfdd:.6s">⭐</span>
+    </div>
+  </div>
+
+</div>
+
+<script>
+// Stars
+const stEl=document.getElementById('stars');
+for(let i=0;i<100;i++){
+  const s=document.createElement('div');s.className='s';
+  const sz=Math.random()*1.5+.2;
+  s.style.cssText=`width:${sz}px;height:${sz}px;top:${Math.random()*100}%;left:${Math.random()*100}%;--d:${(2+Math.random()*4).toFixed(1)}s;--dd:${(Math.random()*6).toFixed(1)}s`;
+  stEl.appendChild(s);
+}
+
+// Fireflies
+[[8,65,22,-35,7,0],[82,55,-18,-40,9,2],[25,78,28,-45,8,4],[68,60,-24,-28,6,1],[45,82,14,-50,10,3]].forEach(([x,y,fx,fy,fd,fdd])=>{
+  const f=document.createElement('div');f.className='ff';
+  f.style.cssText=`left:${x}%;top:${y}%;--fx:${fx}px;--fy:${fy}px;--fd:${fd}s;--fdd:${fdd}s`;
+  document.body.appendChild(f);
+});
+
+// Navigation
+let cur=1;
+function go(n){
+  document.getElementById('st'+cur).classList.remove('active');
+  cur=n;
+  const el=document.getElementById('st'+n);
+  el.classList.add('active');
+  el.style.animation='none';void el.offsetWidth;el.style.animation='';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+</script>
+</body>
+</html>
